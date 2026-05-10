@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Copy Messages</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Space+Grotesk:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg-a: #fff8ec;
+            --bg-b: #f4fbff;
+            --ink: #101828;
+            --muted: #475467;
+            --card: #ffffff;
+            --border: #d0d5dd;
+            --brand: #ff7a00;
+            --brand-ink: #7a3400;
+            --shadow: 0 14px 34px rgba(16, 24, 40, 0.12);
+            --ok: #067647;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Space Grotesk", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 10% 10%, #ffe4c7 0%, transparent 35%),
+                radial-gradient(circle at 90% 70%, #dbf4ff 0%, transparent 40%),
+                linear-gradient(135deg, var(--bg-a), var(--bg-b));
+            display: grid;
+            place-items: center;
+            padding: 24px;
+        }
+
+        .shell {
+            width: min(980px, 100%);
+            background: color-mix(in srgb, var(--card) 88%, #ffffff 12%);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            animation: rise 520ms ease-out;
+        }
+
+        .hero {
+            padding: 28px 28px 16px;
+            border-bottom: 1px dashed var(--border);
+            background: linear-gradient(110deg, #fff4e8, #eef9ff);
+        }
+
+        h1 {
+            margin: 0;
+            font-family: "Fraunces", serif;
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            line-height: 1.1;
+            letter-spacing: 0.2px;
+        }
+
+        .sub {
+            margin: 10px 0 0;
+            color: var(--muted);
+            font-size: 0.98rem;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            padding: 20px;
+        }
+
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px;
+        }
+
+        .panel h2 {
+            margin: 2px 0 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+
+        .msg-list {
+            display: grid;
+            gap: 10px;
+            max-height: 370px;
+            overflow: auto;
+            padding-right: 2px;
+        }
+
+        .msg {
+            width: 100%;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            color: var(--ink);
+            text-align: left;
+            padding: 12px;
+            border-radius: 12px;
+            font: inherit;
+            cursor: pointer;
+            transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+            animation: fadeIn 420ms ease both;
+        }
+
+        .msg:hover {
+            transform: translateY(-2px);
+            border-color: #98a2b3;
+            box-shadow: 0 8px 18px rgba(16, 24, 40, 0.1);
+        }
+
+        .msg.active {
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 22%, transparent);
+            background: #fff7ef;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 240px;
+            resize: vertical;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            font: 500 0.96rem/1.5 "Space Grotesk", sans-serif;
+            color: #1d2939;
+            background: #fff;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent);
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        button.copy {
+            border: 0;
+            border-radius: 999px;
+            background: linear-gradient(120deg, #ff9c41, #ff7a00);
+            color: #fff;
+            font: 700 0.92rem "Space Grotesk", sans-serif;
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: transform 160ms ease, filter 180ms ease;
+        }
+
+        button.copy:hover {
+            filter: brightness(1.04);
+            transform: translateY(-1px);
+        }
+
+        .status {
+            font-size: 0.9rem;
+            color: var(--brand-ink);
+            min-height: 1.2em;
+        }
+
+        .status.ok {
+            color: var(--ok);
+            font-weight: 700;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 840px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 22px 18px 14px;
+            }
+
+            .layout {
+                padding: 14px;
+            }
+
+            textarea {
+                min-height: 180px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="shell">
+        <section class="hero">
+            <h1>เลือกข้อความ</h1>
+            <p class="sub">เลือกข้อความทางด้านซ้าย แก้ไขตามต้องการ จากนั้นคัดลอกไปวางที่ Line น้องโบบาได้เลยจ้า</p>
+        </section>
+
+        <section class="layout">
+            <article class="panel">
+                <h2>เลือกข้อความ</h2>
+                <div id="msgList" class="msg-list" aria-label="message list"></div>
+            </article>
+
+            <article class="panel">
+                <h2>ข้อความที่เลือก</h2>
+                <textarea id="editor" aria-label="selected message"></textarea>
+                <div class="actions">
+                    <button id="copyBtn" class="copy" type="button">คัดลอกข้อความ</button>
+                    <span id="status" class="status" aria-live="polite"></span>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script>
+        const messages = [
+            `/แต่งตั้ง Open
+ชื่อลูกค้า:
+อายุ:
+ที่อยู่:
+เบอร์โทรศัพท์:
+ประเภทอสังหา:
+โครงการ:
+บ้านเลขที่:
+เนื้อที่(ใส่หน่วยมาด้วย):
+โฉนดเลขที่:
+เลขที่ดิน:
+หน้าสำรวจ:
+ตำบล:
+อำเภอ:
+จังหวัด:
+ราคา (ใส่ตัวเลขล้วน):
+ค่านายหน้า(%):
+ระยะเวลาทำสัญญา (เดือน):
+ข้อสัญญาเพิ่มเติม-1:
+ข้อสัญญาเพิ่มเติม-2:`,
+`/แต่งตั้ง Exclusive
+ชื่อลูกค้า:
+อายุ:
+ที่อยู่:
+เบอร์โทรศัพท์:
+ประเภทอสังหา:
+โครงการ:
+บ้านเลขที่:
+เนื้อที่(ใส่หน่วยมาด้วย):
+โฉนดเลขที่:
+เลขที่ดิน:
+หน้าสำรวจ:
+ตำบล:
+อำเภอ:
+จังหวัด:
+ราคา (ใส่ตัวเลขล้วน):
+ค่านายหน้า(%):
+ระยะเวลาทำสัญญา (เดือน):
+ข้อสัญญาเพิ่มเติม-1:
+ข้อสัญญาเพิ่มเติม-2:`
+        ];
+
+        const msgList = document.getElementById("msgList");
+        const editor = document.getElementById("editor");
+        const copyBtn = document.getElementById("copyBtn");
+        const status = document.getElementById("status");
+
+        let activeIndex = 0;
+
+        function renderMessages() {
+            msgList.innerHTML = "";
+            messages.forEach((text, index) => {
+                const item = document.createElement("button");
+                item.type = "button";
+                item.className = "msg" + (index === activeIndex ? " active" : "");
+                item.textContent = text;
+                item.addEventListener("click", () => {
+                    activeIndex = index;
+                    editor.value = text;
+                    status.textContent = "";
+                    status.classList.remove("ok");
+                    renderMessages();
+                });
+                msgList.appendChild(item);
+            });
+        }
+
+        async function copyCurrentText() {
+            const text = editor.value.trim();
+            if (!text) {
+                status.textContent = "ยังไม่มีข้อความให้คัดลอก";
+                status.classList.remove("ok");
+                return;
+            }
+
+            try {
+                await navigator.clipboard.writeText(text);
+                status.textContent = "คัดลอกไปยังคลิปบอร์ดแล้ว";
+                status.classList.add("ok");
+            } catch {
+                editor.select();
+                document.execCommand("copy");
+                status.textContent = "คัดลอกสำเร็จ (โหมดสำรอง)";
+                status.classList.add("ok");
+            }
+        }
+
+        copyBtn.addEventListener("click", copyCurrentText);
+
+        editor.addEventListener("input", () => {
+            status.textContent = "";
+            status.classList.remove("ok");
+        });
+
+        editor.value = messages[activeIndex];
+        renderMessages();
+    </script>
+</body>
+
+</html>
